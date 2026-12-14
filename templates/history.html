@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Operation History</h1>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr><th>#</th><th>File</th><th>Operation</th><th>Algorithm</th><th>Size</th><th>Status</th><th>When (UTC)</th></tr>
+      </thead>
+      <tbody>
+      {% for r in records %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.original_filename }}</td>
+          <td>{{ r.operation_type }}</td>
+          <td>{{ r.algorithm }}</td>
+          <td>{{ '{:,}'.format(r.file_size) + ' B' if r.file_size is not none else '-' }}</td>
+          <td><span class="badge bg-{{ 'success' if r.operation_status == 'Success' else 'danger' }}">{{ r.operation_status }}</span></td>
+          <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No operations recorded yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Encrypt{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+  <div class="card"><div class="card-body p-4">
+    <h1 class="h4 mb-3">Encrypt File</h1>
+    <form method="post" enctype="multipart/form-data" id="enc-form">
+      <div class="mb-3">
+        <label class="form-label" for="file">Select file</label>
+        <input class="form-control" type="file" id="file" name="file" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Encryption password</label>
+        <input class="form-control" type="password" id="password" name="password" minlength="8" required autocomplete="new-password">
+        <div class="form-text">At least 8 characters. There is no way to recover a lost password.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="confirm_password">Confirm password (optional)</label>
+        <input class="form-control" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password">
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Encrypt</button>
+    </form>
+
+    {% if download_id %}
+    <hr>
+    <p class="mb-2">Your encrypted file is ready:</p>
+    <a class="btn btn-success w-100" href="{{ url_for('download', op_id=download_id) }}">Download {{ download_name }}</a>
+    {% endif %}
+  </div></div>
+</div></div>
+{% endblock %}

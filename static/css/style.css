@@ -1,0 +1,30 @@
+:root {
+  --bg: #0b1220;
+  --panel: #111a2e;
+  --border: #1f2d4a;
+  --text: #e6ecf7;
+  --muted: #8fa1c2;
+  --accent: #3b82f6;
+}
+
+body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.text-muted, .form-text { color: var(--muted) !important; }
+
+.app-nav { background: var(--panel); border-bottom: 1px solid var(--border); }
+.app-nav .navbar-brand, .app-nav .nav-link { color: var(--text); }
+.app-nav .nav-link:hover { color: var(--accent); }
+.logo { color: var(--accent); }
+
+.card { background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 12px; }
+.card-header { background: transparent; border-bottom: 1px solid var(--border); }
+.card a { color: var(--accent); }
+
+.stat-label { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.stat-value { font-size: 2.2rem; font-weight: 700; }
+
+.form-control { background: #0b1426; color: var(--text); border-color: var(--border); }
+.form-control:focus { background: #0b1426; color: var(--text); border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(59,130,246,.25); }
+
+.table { --bs-table-bg: transparent; --bs-table-color: var(--text); --bs-table-border-color: var(--border); }
+.footer-note { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }

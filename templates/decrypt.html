@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Decrypt{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+  <div class="card"><div class="card-body p-4">
+    <h1 class="h4 mb-3">Decrypt File</h1>
+    <form method="post" enctype="multipart/form-data" id="dec-form">
+      <div class="mb-3">
+        <label class="form-label" for="file">Select encrypted file (.enc)</label>
+        <input class="form-control" type="file" id="file" name="file" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Decrypt</button>
+    </form>
+
+    {% if download_id %}
+    <hr>
+    <p class="mb-2">Your decrypted file is ready:</p>
+    <a class="btn btn-success w-100" href="{{ url_for('download', op_id=download_id) }}">Download {{ download_name }}</a>
+    {% endif %}
+  </div></div>
+</div></div>
+{% endblock %}
